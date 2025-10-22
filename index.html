@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ujian Matematika - Bangun Ruang Limas Segitiga Sembarang</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            padding: 20px;
+        }
+        #login-form {
+            max-width: 400px;
+            margin: 50px auto;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        #quiz-container {
+            display: none;
+            max-width: 800px;
+            margin: 20px auto;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        input[type="number"], input[type="text"] {
+            width: 100%;
+            padding: 8px;
+            margin: 5px 0;
+            box-sizing: border-box;
+        }
+        button {
+            background-color: #4CAF50;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            cursor: pointer;
+            border-radius: 4px;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+        .question {
+            margin-bottom: 20px;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+        .options label {
+            display: block;
+            margin: 5px 0;
+        }
+        .result {
+            font-size: 18px;
+            font-weight: bold;
+            text-align: center;
+            margin-top: 20px;
+        }
+        h1, h2 {
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div id="login-form">
+        <h2>Form Login Ujian</h2>
+        <label for="no_absen">No. Absen:</label>
+        <input type="number" id="no_absen" required>
+
+        <label for="nama">Nama:</label>
+        <input type="text" id="nama" required>
+
+        <label for="kelas">Kelas:</label>
+        <input type="text" id="kelas" required>
+
+        <button onclick="startQuiz()">Mulai Ujian</button>
+    </div>
+
+    <div id="quiz-container">
+        <h2>Ujian Matematika - Bangun Ruang Limas Segitiga Sembarang</h2>
+        <form id="quiz-form">
+            <!-- Soal-soal akan ditambahkan oleh JavaScript -->
+        </form>
+        <button onclick="submitQuiz()">Kumpulkan Jawaban</button>
+        <div id="result" class="result"></div>
+    </div>
+
+    <script>
+        // Data soal
+        const questions = [
+            {
+                "soal": "Limas segitiga sembarang memiliki berapa buah sisi?",
+                "a": "3",
+                "b": "4",
+                "c": "5",
+                "d": "6",
+                "benar": "b"
+            },
+            {
+                "soal": "Berapa banyak rusuk yang dimiliki oleh limas segitiga sembarang?",
+                "a": "4",
+                "b": "6",
+                "c": "8",
+                "d": "10",
+                "benar": "b"
+            },
+            {
+                "soal": "Limas segitiga sembarang memiliki berapa buah titik sudut?",
+                "a": "3",
+                "b": "4",
+                "c": "5",
+                "d": "6",
+                "benar": "b"
+            },
+            {
+                "soal": "Alas dari limas segitiga sembarang berbentuk ...",
+                "a": "Segitiga siku-siku",
+                "b": "Segitiga sama sisi",
+                "c": "Segitiga sembarang",
+                "d": "Segitiga sama kaki",
+                "benar": "c"
+            },
+            {
+                "soal": "Rumus volume limas segitiga sembarang adalah ...",
+                "a": "1/2 x Luas alas x tinggi",
+                "b": "1/3 x Luas alas x tinggi",
+                "c": "Luas alas x tinggi",
+                "d": "2/3 x Luas alas x tinggi",
+                "benar": "b"
+            },
+            {
+                "soal": "Sebuah kubus memiliki panjang sisi 7 cm. Luas permukaannya adalah ... cm².",
+                "a": "49",
+                "b": "147",
+                "c": "294",
+                "d": "343",
+                "benar": "c"
+            },
+            {
+                "soal": "Volume kubus dengan panjang sisi 4 cm adalah ... cm³.",
+                "a": "16",
+                "b": "32",
+                "c": "64",
+                "d": "128",
+                "benar": "c"
+            },
+            {
+                "soal": "Jika luas permukaan kubus adalah 150 cm², maka panjang sisi kubus tersebut adalah ... cm.",
+                "a": "4",
+                "b": "5",
+                "c": "6",
+                "d": "7",
+                "benar": "b"
+            },
+            {
+                "soal": "Jaring-jaring kubus terdiri dari ... persegi.",
+                "a": "4",
+                "b": "5",
+                "c": "6",
+                "d": "8",
+                "benar": "c"
+            },
+            {
+                "soal": "Sebuah kubus memiliki volume 216 cm³. Panjang sisi kubus tersebut adalah ... cm.",
+                "a": "5",
+                "b": "6",
+                "c": "7",
+                "d": "8",
+                "benar": "b"
+            },
+            {
+                "soal": "Panjang total semua rusuk sebuah kubus dengan sisi 3 cm adalah ... cm.",
+                "a": "12",
+                "b": "24",
+                "c": "36",
+                "d": "48",
+                "benar": "c"
+            },
+            {
+                "soal": "Luas permukaan kubus adalah 294 cm². Volume kubus tersebut adalah ... cm³.",
+                "a": "243",
+                "b": "343",
+                "c": "441",
+                "d": "512",
+                "benar": "b"
+            },
+            {
+                "soal": "Sebuah akuarium berbentuk kubus dengan panjang sisi 80 cm. Volume maksimum air yang dapat ditampung adalah ... liter.",
+                "a": "51.2",
+                "b": "512",
+                "c": "5120",
+                "d": "51200",
+                "benar": "b"
+            },
+            {
+                "soal": "Jika panjang sisi kubus diperbesar 2 kali lipat, maka volumenya menjadi ... kali lipat dari semula.",
+                "a": "2",
+                "b": "4",
+                "c": "6",
+                "d": "8",
+                "benar": "d"
+            },
+            {
+                "soal": "Dua buah kubus memiliki panjang sisi masing-masing 3 cm dan 6 cm. Perbandingan volume kubus kecil dan besar adalah ...",
+                "a": "1 : 2",
+                "b": "1 : 4",
+                "c": "1 : 6",
+                "d": "1 : 8",
+                "benar": "d"
+            },
+            {
+                "soal": "Sebuah limas segitiga memiliki luas alas 30 cm² dan tinggi 12 cm. Volumenya adalah ... cm³.",
+                "a": "120",
+                "b": "240",
+                "c": "360",
+                "d": "720",
+                "benar": "a"
+            },
+            {
+                "soal": "Jika volume sebuah limas segitiga adalah 100 cm³ dan tingginya 15 cm, maka luas alasnya adalah ... cm².",
+                "a": "10",
+                "b": "15",
+                "c": "20",
+                "d": "30",
+                "benar": "c"
+            },
+            {
+                "soal": "Luas permukaan limas segitiga terdiri dari ...",
+                "a": "Luas alas saja",
+                "b": "Luas 3 sisi tegak saja",
+                "c": "Luas alas + luas 3 sisi tegak",
+                "d": "Luas alas + luas 2 sisi tegak",
+                "benar": "c"
+            },
+            {
+                "soal": "Volume limas segitiga sama dengan ... volume prisma segitiga dengan ukuran alas dan tinggi yang sama.",
+                "a": "1/2",
+                "b": "1/3",
+                "c": "2/3",
+                "d": "3/4",
+                "benar": "b"
+            },
+            {
+                "soal": "Manakah yang BUKAN merupakan sifat dari limas segitiga sembarang?",
+                "a": "Memiliki 4 sisi",
+                "b": "Memiliki 6 rusuk",
+                "c": "Alasnya selalu berbentuk segitiga sama sisi",
+                "d": "Memiliki 4 titik sudut",
+                "benar": "c"
+            }
+        ];
+
+        function shuffle(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+        }
+
+        function startQuiz() {
+            const noAbsen = document.getElementById('no_absen').value;
+            const nama = document.getElementById('nama').value;
+            const kelas = document.getElementById('kelas').value;
+
+            if (!noAbsen || !nama || !kelas) {
+                alert('Mohon lengkapi semua data.');
+                return;
+            }
+
+            // Simpan data peserta
+            window.peserta = { noAbsen, nama, kelas };
+
+            document.getElementById('login-form').style.display = 'none';
+            document.getElementById('quiz-container').style.display = 'block';
+
+            const quizForm = document.getElementById('quiz-form');
+            quizForm.innerHTML = '';
+
+            // Acak soal
+            const shuffledQuestions = [...questions];
+            shuffle(shuffledQuestions);
+
+            shuffledQuestions.forEach((q, index) => {
+                const questionDiv = document.createElement('div');
+                questionDiv.className = 'question';
+                questionDiv.innerHTML = `
+                    <h3>Soal ${index + 1}</h3>
+                    <p>${q.soal}</p>
+                    <div class="options">
+                        <label><input type="radio" name="q${index}" value="a"> A. ${q.a}</label>
+                        <label><input type="radio" name="q${index}" value="b"> B. ${q.b}</label>
+                        <label><input type="radio" name="q${index}" value="c"> C. ${q.c}</label>
+                        <label><input type="radio" name="q${index}" value="d"> D. ${q.d}</label>
+                    </div>
+                `;
+                quizForm.appendChild(questionDiv);
+            });
+        }
+
+        function submitQuiz() {
+            let score = 0;
+            const userAnswers = [];
+            const correctAnswers = [];
+
+            questions.forEach((q, index) => {
+                const selectedOption = document.querySelector(`input[name=q${index}]:checked`);
+                const userAnswer = selectedOption ? selectedOption.value : null;
+                userAnswers.push(userAnswer);
+                correctAnswers.push(q.benar);
+
+                if (userAnswer === q.benar) {
+                    score++;
+                }
+            });
+
+            const total = questions.length;
+            const percentage = (score / total) * 100;
+
+            const resultDiv = document.getElementById('result');
+            resultDiv.innerHTML = `
+                <h3>Hasil Ujian</h3>
+                <p>Nama: ${window.peserta.nama}</p>
+                <p>No. Absen: ${window.peserta.noAbsen}</p>
+                <p>Kelas: ${window.peserta.kelas}</p>
+                <p>Skor: ${score} / ${total}</p>
+                <p>Persentase: ${percentage.toFixed(2)}%</p>
+            `;
+
+            // Kirim data ke spreadsheet (simulasi)
+            console.log("Data Peserta:", window.peserta);
+            console.log("Jawaban Benar:", correctAnswers);
+            console.log("Jawaban User:", userAnswers);
+            console.log("Skor:", score);
+
+            // Kode untuk mengirim ke Google Sheets bisa ditambahkan di sini
+            // menggunakan Google Apps Script sebagai backend
+        }
+    </script>
+</body>
+</html>
